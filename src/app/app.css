@@ -1,0 +1,27 @@
+#app-wrapper {
+    padding: 2%;
+    text-align: center;
+    margin: 0 auto;
+    background-color: #101030;
+    color: white;
+    min-height: 100vh;
+}
+
+.picsum-img-wrapper img {
+    width: 640px;
+    height: 480px;
+}
+
+.carousel-caption {
+    position: absolute;
+    left: -20%;
+    bottom: -5%;
+}
+
+.card-content {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  padding: 5px;
+}
