@@ -1,0 +1,67 @@
+<div class="modal-header">
+  <h4 class="modal-title">{{mode}} Celestial Object</h4>
+  <button type="button" class="btn-close" aria-label="Close" (click)="onCancel()"></button>
+</div>
+
+<div class="modal-body">
+  <form>
+    <div class="mb-3">
+      <label for="object-name" class="form-label">Object Name</label>
+      <input
+        type="text"
+        class="form-control"
+        id="object-name"
+        [ngModel]="objectName()"
+        (ngModelChange)="objectName.set($event)"
+        placeholder="e.g. Crab Nebula"
+        required
+      >
+    </div>
+
+    <div class="mb-3">
+      <label for="description" class="form-label">Description</label>
+      <textarea
+        class="form-control"
+        id="description"
+        rows="4"
+        [ngModel]="objectDescription()"
+        (ngModelChange)="objectDescription.set($event)"
+        placeholder="A supernova remnant in the constellation Taurus..."
+        required
+      ></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label for="image-link" class="form-label">Image URL</label>
+      <input
+        type="url"
+        class="form-control"
+        id="image-link"
+        [ngModel]="objectImageLink()"
+        (ngModelChange)="objectImageLink.set($event)"
+        placeholder="https://example.com/crab-nebula.jpg"
+        required
+      >
+    </div>
+
+    <div class="mb-3">
+      <label for="distance" class="form-label">Distance (light years)</label>
+      <input
+        type="number"
+        class="form-control"
+        id="distance"
+        min="0"
+        step="1"
+        [ngModel]="distance()"
+        (ngModelChange)="distance.set($event ? +$event : null)"
+        placeholder="6500"
+        required
+      >
+    </div>
+  </form>
+</div>
+
+<div class="modal-footer">
+  <button type="button" class="btn btn-secondary" (click)="onCancel()">Cancel</button>
+  <button type="button" class="btn btn-primary" (click)="onSubmit()">{{mode}} Object</button>
+</div>

@@ -7,21 +7,68 @@
     min-height: 100vh;
 }
 
+h1 {
+    font-size: 2em;
+}
+
 .picsum-img-wrapper img {
-    width: 640px;
-    height: 480px;
+    width: 450px;
+    height: 300px;
 }
 
 .carousel-caption {
     position: absolute;
-    left: -20%;
+    left: -30%;
     bottom: -5%;
 }
 
-.card-content {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  padding: 5px;
+#object-buttons button {
+    padding: 6px;
+    height: 60px;
+    border-radius: 10px
+}
+
+.details-content {
+    max-width: 550px;
+    margin: 0 auto;
+}
+
+.selected-object-image {
+    height: 200px;
+    width: auto;
+    object-fit: contain;
+    max-width: 100%;
+}
+
+button:hover {
+    background-color: lightblue;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#button-panel {
+    position: absolute;
+    display: flex;        
+    flex-wrap: wrap;          /* Allow buttons to wrap to next line */
+    justify-content: center;  /* Center the buttons horizontally */
+    gap: 10px;            
+    left: 70%;
+    bottom: 35%;
+    padding: 6px;
+}
+
+#add-constellation,
+#modify-constellation,
+#delete-constellation {
+    border-radius: 0;
+    height: 30px;
+    background-color: rgb(125, 125, 125);
+}
+
+#add-object,
+#modify-object,
+#delete-object {
+    border-radius: 0;
+    height: 30px;
+    background-color: rgb(71, 71, 71);
 }

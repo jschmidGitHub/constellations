@@ -5,8 +5,7 @@ import { Injectable } from '@angular/core';
 })
 export class ObjectService {
   async getObjectList(constellationId: number) {
-    console.log("Object Service got: ", constellationId);
-    
+
     const response = await fetch(`/api/objects/?constellationId=${encodeURIComponent(constellationId)}`, {
       method: 'GET',
     });

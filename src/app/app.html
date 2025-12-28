@@ -1,38 +1,57 @@
 <div id="app-wrapper">
-  <h1>What's in a Constellation?</h1>
+  <h1>What's in that Constellation?</h1>
 
-  <ngb-carousel id="carousel" [interval]="0" (slide)="onSlide($event)">
-    <ng-template ngbSlide>
+  <ngb-carousel id="carousel" [activeId]="currentSlideId()"[interval]="0" (slide)="onSlide($event)">
+    
+    @for(image of images; track $index; let i = $index) {
+      <ng-template ngbSlide [id]="'slide-' + i">
       <div class="picsum-img-wrapper">
-        <img [src]="images[0]" alt="Ursa Major slide" />
+        <img [src]="image" [alt]="getConstellationName(i)"/>
       </div>
       <div class="carousel-caption">
-        <h3>Ursa Major</h3>
-        <p>The Great Bear.</p>
+        <h3>{{ getConstellationName(i) }}</h3>
       </div>
     </ng-template>
-    <ng-template ngbSlide>
-      <div class="picsum-img-wrapper">
-        <img [src]="images[1]" alt="Pegasus slide" />
-      </div>
-      <div class="carousel-caption">
-        <h3>Pegasus</h3>
-        <p>The Flying Horse.</p>
-      </div>
+
+  } @empty {
+    <ng-template ngbSlide id="slide-empty">
+      <p>No constellations available</p>
     </ng-template>
-    <ng-template ngbSlide>
-      <div class="picsum-img-wrapper">
-        <img [src]="images[2]" alt="Hercules slide" />
-      </div>
-      <div class="carousel-caption">
-        <h3>Hercules</h3>
-        <p>The Demigod.</p>
-      </div>
-    </ng-template>
+  }
+
   </ngb-carousel>
+  <br />
 
-  <div id="card-content">
+  <div id="object-buttons">
+    @for(object of objects(); track object.Id) {
+    <button type="button" (click)="selectedObject.set(object)">
+      {{ object.Name }}
+    </button>
+    }
+  </div>
+  <br />
 
+  <div id="object-details">
+
+    @if (selectedObject()) {
+    <div class="details-content">
+      <p>{{ selectedObject()?.Name }}</p>
+      <img class="selected-object-image" [src]="selectedObject()?.ImageLink" alt="Selected object image"><br />
+      <p>{{ selectedObject()?.Description }}</p>
+      <p>{{ selectedObject()?.Distance }} (light years)</p>
+    </div>
+    } @else {
+    <p>Select an object above to see its details.</p>
+    }
   </div>
 
+  <div id="button-panel">
+    <button id="add-constellation" (click)="handleAddConstellation()">Add Constellation</button>
+    <button id="modify-constellation" (click)="handleModifyConstellation()">Modify Constellation</button>
+    <button id="delete-constellation" (click)="handleDeleteConstellation()">Delete Constellation</button>
+    <br />
+    <button id="add-object" (click)="handleAddObject()">Add Object</button>
+    <button id="modify-object" (click)="handleModifyObject()">Modify Object</button>
+    <button id="delete-object" (click)="handleDeleteObject()">Delete Object</button>
+  </div>
 </div>
