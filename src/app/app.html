@@ -38,7 +38,7 @@
       <p>{{ selectedObject()?.Name }}</p>
       <img class="selected-object-image" [src]="selectedObject()?.ImageLink" alt="Selected object image"><br />
       <p>{{ selectedObject()?.Description }}</p>
-      <p>{{ selectedObject()?.Distance }} (light years)</p>
+      <p>{{ selectedObject()?.Distance | number}} (light years)</p>
     </div>
     } @else {
     <p>Select an object above to see its details.</p>
