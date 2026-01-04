@@ -101,7 +101,7 @@ export class App implements OnInit {
     this.selectedObject.set(null);
   }
 
-  handleAddConstellation() {
+  addConstellation() {
     (document.activeElement as HTMLElement)?.blur();
     const modalRef = this.modalService.open(ConstellationModalComponent);
 
@@ -131,7 +131,7 @@ export class App implements OnInit {
       });
   }
 
-  handleModifyConstellation() {
+  modifyConstellation() {
     (document.activeElement as HTMLElement)?.blur();
     const modalRef = this.modalService.open(ConstellationModalComponent);
 
@@ -165,7 +165,7 @@ export class App implements OnInit {
       });
   }
 
-  async handleDeleteConstellation() {
+  async deleteConstellation() {
 
     if(this.currentConstellationId <= this.maxReadOnlyConstellationId) {
       alert('This constellation is read-only and cannot be deleted.  Please add a new constellation to enable testing deletion.');
@@ -178,7 +178,7 @@ export class App implements OnInit {
     this.currentSlideId.set('slide-0');
   }
 
-  handleAddObject() {
+  addObject() {
     (document.activeElement as HTMLElement)?.blur();
     const modalRef = this.modalService.open(ObjectModalComponent);
 
@@ -208,7 +208,7 @@ export class App implements OnInit {
       });
   }
 
-  handleModifyObject() {
+  modifyObject() {
     (document.activeElement as HTMLElement)?.blur();
 
     if (this.selectedObject()) {
@@ -253,7 +253,7 @@ export class App implements OnInit {
     }
   }
 
-  async handleDeleteObject() {
+  async deleteObject() {
 
     if (this.selectedObject()) {
 
