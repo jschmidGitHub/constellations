@@ -6,7 +6,9 @@
     @for(image of images; track $index; let i = $index) {
       <ng-template ngbSlide [id]="'slide-' + i">
       <div class="picsum-img-wrapper">
-        <img [src]="image" [alt]="getConstellationName(i)"/>
+        <img [src]="image"
+        [alt]="getConstellationName(i)"
+        onerror="this.onerror=null; this.src='noPic.png'"/>
       </div>
       <div class="carousel-caption">
         <h3>{{ getConstellationName(i) }}</h3>
@@ -36,7 +38,10 @@
     @if (selectedObject()) {
     <div class="details-content">
       <p>{{ selectedObject()?.Name }}</p>
-      <img class="selected-object-image" [src]="selectedObject()?.ImageLink" alt="Selected object image"><br />
+      <img class="selected-object-image" 
+      [src]="selectedObject()?.ImageLink" 
+      alt="Selected object image"
+      onerror="this.onerror=null; this.src='noPic.png'"><br />
       <p>{{ selectedObject()?.Description }}</p>
       <p>{{ selectedObject()?.Distance | number}} (light years)</p>
     </div>
